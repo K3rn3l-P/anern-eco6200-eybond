@@ -98,6 +98,8 @@ how the Modbus register above was found:
 RAW 1 0x994 05 06 13 99 00 02 dd 24
 ```
 
+⚠️ This example is a write, not a read: it sets the inverter's charger priority (register `0x1399`) to 2, *Solar only*.
+
 ## Hardware this is tested on
 
 - Anern ECO-6200 / SCI-EVO-6200, 6200 W, 48 V

@@ -35,6 +35,7 @@ Full detail, per release, with the field measurements: **[CHANGELOG.md](CHANGELO
 | Swapped replies | A body with no `(` is rejected for every command, not only where a decoder happened to notice | `anern.9` |
 | CRC bytes | Cut off by position before decoding, so a printable one can no longer stick to the last field | `anern.10` |
 | Fault summary | A command the inverter refuses by design is no longer shown as an `error` attribute next to clear flags | `anern.10` |
+| Dongle discovery | The announce also goes in unicast to the addresses dongles have connected from (at most four, saved across restarts), for when the broadcast does not get through | `anern.11` |
 
 ## Installation
 
@@ -92,7 +93,7 @@ The panel also takes a `RAW` command, which sends bytes straight through the EyB
 bypassing the protocol adapters. It is the most useful diagnostic tool on this hardware, and it is
 how the Modbus register above was found:
 
-```
+```text
 RAW 1 0x994 05 06 13 99 00 02 dd 24
 ```
 

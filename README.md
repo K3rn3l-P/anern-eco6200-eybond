@@ -24,6 +24,7 @@ Full detail, per release, with the field measurements: **[CHANGELOG.md](CHANGELO
 | Select names | Options carry the inverter's own names instead of the generic PI30 ones, which meant the opposite (mapping [below](#after-installing-or-upgrading)) | `anern.1` |
 | Select read-back | A change made from Home Assistant shows within one cycle instead of up to 12 minutes | `anern.1` |
 | NAK handling | A NAK is a failed read, not a successful one, so it no longer blanks a section for a cycle | `anern.1` |
+| Translations | Italian translations for the config and options flows | `anern.2` |
 | Truncated frames | A short `QPIGS` is rejected rather than decoded field by field into `unknown`s | `anern.3`, widened in `anern.4` |
 | vSoC estimator | Its input entities are resolved from the entity registry by `unique_id`, not guessed from the device name | `anern.5` |
 | Frame integrity | Strict CRC validation on **every** command, on by default, wired on the EyBond transport | `anern.6` |
@@ -53,7 +54,7 @@ Setup and configuration are otherwise identical to upstream — see
 - **The anomaly log is on by default.** It writes `anomalies-YYYY-MM-DD.jsonl` to
   `config/dess_monitor_local/`, plus a `frames-<CMD>-<timestamp>.json` dump for the anomalies whose
   cause is in the bytes. Files older than 30 days are removed. The option is under
-  **Configure → Anomaly log**.
+  **Configure → Anomaly log** on an EyBond hub entry.
 - `truncated_frames` normally stays at 0 once CRC validation is on: a short frame is rejected
   before the decoder counts its fields. It is not a sign that truncation stopped.
 
